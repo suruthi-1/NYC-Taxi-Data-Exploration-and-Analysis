@@ -1,13 +1,13 @@
 # NYC Taxi Data Exploration and Analysis
 
 <p align="center">
-  <img src="banner.png" alt="NYC Taxi Data Exploration Banner" width="100%">
+  <img src="banner.png" width="100%">
 </p>
 
 <h1 align="center">🚕 NYC Taxi Data Exploration</h1>
 
 <p align="center">
-  An end-to-end Python data analytics project exploring NYC Yellow Taxi trips from January to March 2025.
+  An End-to-End Python Data Analytics Project
 </p>
 
 An end-to-end data analytics project on **11.2 million NYC Yellow Taxi trips (January-March 2025)**. It cleans and profiles the data, explores fare, tip and demand patterns, tests three hypotheses, builds a baseline fare-prediction model and includes an animated taxi simulation. The whole pipeline is a single Python file that runs in **under two minutes** on a laptop.
