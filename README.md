@@ -230,6 +230,36 @@ then delete the comment markers around the next line:
 ![Taxi simulation](outputs/taxi_simulation.gif)
 -->
 
+
+## 🚕 NYC Taxi Operations Simulation
+
+An interactive taxi operations simulation built using historical NYC Yellow Taxi trip data from January to March 2025.
+
+The simulation visualizes taxi movements, passenger pickups, trip completion, revenue generation, waiting passengers, and hourly demand patterns.
+
+### Simulation Features
+
+- Animated taxi movements across a simulated city grid.
+- Taxi states: cruising, heading to pickup, and carrying passengers.
+- Dynamic trip completion and revenue tracking.
+- Passenger waiting time and fleet status monitoring.
+- Historical demand patterns by hour.
+- Interactive controls for simulation speed, taxi count, and time.
+
+### Morning Simulation
+
+![NYC Taxi Morning Simulation](output/Simulation/Morning.png)
+
+### Evening Simulation
+
+![NYC Taxi Evening Simulation](output/Simulation/Evening.png)
+
+### Animated Simulation
+
+![NYC Taxi Operations Animation](output/Simulation/taxi_simulation.gif)
+
+*Note: This is a simulation based on historical trip patterns, not live taxi tracking.*
+
 ## Limitations
 
 - **Cash tips are not recorded**, so tip results describe credit-card trips only.
