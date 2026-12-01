@@ -7,6 +7,9 @@ venv/
 .venv/
 env/
 
+# Large dataset files
+dataset/*.parquet
+*.parquet
 
 # Generated intermediate files
 outputs/combined_raw_taxi_q1_2025.parquet
