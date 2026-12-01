@@ -194,8 +194,8 @@ All charts are saved in `outputs/charts/`. Each one has a title, labelled axes a
 
 <table>
 <tr>
-<td><img src="output/charts/01_fare_distribution.png" width="100%"><br><sub>Fare distribution</sub></td>
-<td><img src="output/charts/02_trip_distance_distribution.png" width="100%"><br><sub>Trip distance distribution</sub></td>
+<td><img src="output/chart/01_fare_distribution.png" width="100%"><br><sub>Fare distribution</sub></td>
+<td><img src="output/chart/02_trip_distance_distribution.png" width="100%"><br><sub>Trip distance distribution</sub></td>
 </tr>
 <tr>
 <td><img src="output/charts/03_fare_vs_distance.png" width="100%"><br><sub>Fare vs trip distance</sub></td>
