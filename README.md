@@ -198,32 +198,34 @@ Test RMSE of the best model by trip distance:
 
 The model is least accurate on long trips, where fares depend on factors such as route, tolls and flat-rate airport fares.
 
-## Visualizations
 
-All charts are saved in `outputs/charts/`. Each one has a title, labelled axes and a short interpretation written from the actual data.
+## 📊 Visualizations
+
+Each visualization includes a descriptive title, labelled axes and an interpretation based on the actual taxi trip data.
 
 <table>
 <tr>
-<td><img src="output/chart/01_fare_distribution.png" width="100%"><br><sub>Fare distribution</sub></td>
-<td><img src="output/chart/02_trip_distance_distribution.png" width="100%"><br><sub>Trip distance distribution</sub></td>
+<td><img src="output/chart/01_fare_distribution.png" width="100%"><br><sub>Fare Distribution</sub></td>
+<td><img src="output/chart/02_trip_distance_distribution.png" width="100%"><br><sub>Trip Distance Distribution</sub></td>
 </tr>
 <tr>
-<td><img src="output/chart/03_fare_vs_distance.png" width="100%"><br><sub>Fare vs trip distance</sub></td>
-<td><img src="output/chart/04_average_fare_by_hour.png" width="100%"><br><sub>Average fare by hour</sub></td>
+<td><img src="output/chart/03_fare_vs_distance.png" width="100%"><br><sub>Fare vs Trip Distance</sub></td>
+<td><img src="output/chart/04_average_fare_by_hour.png" width="100%"><br><sub>Average Fare by Hour</sub></td>
 </tr>
 <tr>
-<td><img src="output/chart/05_demand_heatmap_hour_weekday.png" width="100%"><br><sub>Demand by hour and weekday</sub></td>
-<td><img src="output/chart/06_demand_by_borough.png" width="100%"><br><sub>Demand by pickup borough</sub></td>
+<td><img src="output/chart/05_demand_heatmap_hour_weekday.png" width="100%"><br><sub>Demand by Hour and Weekday</sub></td>
+<td><img src="output/chart/06_demand_by_borough.png" width="100%"><br><sub>Demand by Pickup Borough</sub></td>
 </tr>
 <tr>
-<td><img src="output/chart/07_tip_percentage_analysis.png" width="100%"><br><sub>Tip percentage (card trips)</sub></td>
-<td><img src="output/chart/08_airport_vs_non_airport.png" width="100%"><br><sub>Airport vs non-airport trips</sub></td>
+<td><img src="output/chart/07_tip_percentage_analysis.png" width="100%"><br><sub>Tip Percentage Analysis (Card Trips)</sub></td>
+<td><img src="output/chart/08_airport_vs_non_airport.png" width="100%"><br><sub>Airport vs Non-Airport Trips</sub></td>
 </tr>
 <tr>
-<td><img src="output/chart/09_trip_duration_distribution.png" width="100%"><br><sub>Trip duration distribution</sub></td>
-<td><img src="output/chart/10_payment_type_share.png" width="100%"><br><sub>Payment type share</sub></td>
+<td><img src="output/chart/09_trip_duration_distribution.png" width="100%"><br><sub>Trip Duration Distribution</sub></td>
+<td><img src="output/chart/10_payment_type_share.png" width="100%"><br><sub>Payment Type Share</sub></td>
 </tr>
 </table>
+
 
 ## Taxi simulation (stage 8)
 
