@@ -253,6 +253,3 @@ then delete the comment markers around the next line:
 
 All random choices use a fixed seed (42). Every cleaning rule, test and model result is saved in the `outputs` folder, and the run time of each stage is recorded in `outputs/runtime_log.csv`.
 
-## Author
-
-Your Name | [LinkedIn](https://www.linkedin.com/) | [GitHub](https://github.com/)
