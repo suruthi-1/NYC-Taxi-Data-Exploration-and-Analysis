@@ -198,20 +198,20 @@ All charts are saved in `outputs/charts/`. Each one has a title, labelled axes a
 <td><img src="output/chart/02_trip_distance_distribution.png" width="100%"><br><sub>Trip distance distribution</sub></td>
 </tr>
 <tr>
-<td><img src="output/charts/03_fare_vs_distance.png" width="100%"><br><sub>Fare vs trip distance</sub></td>
-<td><img src="output/charts/04_average_fare_by_hour.png" width="100%"><br><sub>Average fare by hour</sub></td>
+<td><img src="output/chart/03_fare_vs_distance.png" width="100%"><br><sub>Fare vs trip distance</sub></td>
+<td><img src="output/chart/04_average_fare_by_hour.png" width="100%"><br><sub>Average fare by hour</sub></td>
 </tr>
 <tr>
-<td><img src="output/charts/05_demand_heatmap_hour_weekday.png" width="100%"><br><sub>Demand by hour and weekday</sub></td>
-<td><img src="output/charts/06_demand_by_borough.png" width="100%"><br><sub>Demand by pickup borough</sub></td>
+<td><img src="output/chart/05_demand_heatmap_hour_weekday.png" width="100%"><br><sub>Demand by hour and weekday</sub></td>
+<td><img src="output/chart/06_demand_by_borough.png" width="100%"><br><sub>Demand by pickup borough</sub></td>
 </tr>
 <tr>
-<td><img src="output/charts/07_tip_percentage_analysis.png" width="100%"><br><sub>Tip percentage (card trips)</sub></td>
-<td><img src="output/charts/08_airport_vs_non_airport.png" width="100%"><br><sub>Airport vs non-airport trips</sub></td>
+<td><img src="output/chart/07_tip_percentage_analysis.png" width="100%"><br><sub>Tip percentage (card trips)</sub></td>
+<td><img src="output/chart/08_airport_vs_non_airport.png" width="100%"><br><sub>Airport vs non-airport trips</sub></td>
 </tr>
 <tr>
-<td><img src="output/charts/09_trip_duration_distribution.png" width="100%"><br><sub>Trip duration distribution</sub></td>
-<td><img src="output/charts/10_payment_type_share.png" width="100%"><br><sub>Payment type share</sub></td>
+<td><img src="output/chart/09_trip_duration_distribution.png" width="100%"><br><sub>Trip duration distribution</sub></td>
+<td><img src="output/chart/10_payment_type_share.png" width="100%"><br><sub>Payment type share</sub></td>
 </tr>
 </table>
 
