@@ -256,7 +256,7 @@ The simulation visualizes taxi movements, passenger pickups, trip completion, re
 
 ### Animated Simulation
 
-![NYC Taxi Operations Animation](output/Simulation/taxi_simulation.mp4)
+![NYC Taxi Operations Animation](output/Simulation/taxi_simulation.gif)
 
 *Note: This is a simulation based on historical trip patterns, not live taxi tracking.*
 
