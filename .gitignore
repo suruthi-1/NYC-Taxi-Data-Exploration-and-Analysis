@@ -1,0 +1,33 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Dataset files
+dataset/
+*.parquet
+
+# Generated intermediate files
+outputs/combined_raw_taxi_q1_2025.parquet
+outputs/cleaned_taxi_q1_2025.parquet
+outputs/feature_engineered_taxi_q1_2025.parquet
+outputs/removed_records_*
+outputs/results.json
+outputs/fare_model.pkl
+outputs/runtime_log.csv
+outputs/data_profile_raw.csv
+outputs/descriptive_stats_before_after.csv
+outputs/chart_interpretations.csv
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
