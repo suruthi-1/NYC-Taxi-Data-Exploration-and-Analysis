@@ -163,10 +163,13 @@ The model is least accurate on long trips, where fares depend on factors such as
 Each visualization includes a descriptive title, labelled axes and an interpretation based on the actual taxi trip data.
 <table> <tr> <td><img src="output/chart/01_fare_distribution.png" width="100%"><br><sub>Fare Distribution</sub></td> <td><img src="output/chart/02_trip_distance_distribution.png" width="100%"><br><sub>Trip Distance Distribution</sub></td> </tr> <tr> <td><img src="output/chart/03_fare_vs_distance.png" width="100%"><br><sub>Fare vs Trip Distance</sub></td> <td><img src="output/chart/04_average_fare_by_hour.png" width="100%"><br><sub>Average Fare by Hour</sub></td> </tr> <tr> <td><img src="output/chart/05_demand_heatmap_hour_weekday.png" width="100%"><br><sub>Demand by Hour and Weekday</sub></td> <td><img src="output/chart/06_demand_by_borough.png" width="100%"><br><sub>Demand by Pickup Borough</sub></td> </tr> <tr> <td><img src="output/chart/07_tip_percentage_analysis.png" width="100%"><br><sub>Tip Percentage Analysis (Card Trips)</sub></td> <td><img src="output/chart/08_airport_vs_non_airport.png" width="100%"><br><sub>Airport vs Non-Airport Trips</sub></td> </tr> <tr> <td><img src="output/chart/09_trip_duration_distribution.png" width="100%"><br><sub>Trip Duration Distribution</sub></td> <td><img src="output/chart/10_payment_type_share.png" width="100%"><br><sub>Payment Type Share</sub></td> </tr> </table> 
 
-                      🚕 NYC Taxi Operations Simulation (stage 8)
+##                            🚕 NYC Taxi Operations Simulation (stage 8)
 An interactive taxi operations simulation built with Matplotlib. Taxis cruise a simulated city grid, drive to waiting passengers and carry them to their destinations. 
+
 A control panel shows live trips, revenue, average fare, passenger wait time, demand by hour and fleet status.
+
 It uses the real data from this project for demand by hour, taxi speed by hour and a fare formula fitted to real distance and fare (fare = $6.75 + $3.63 per mile). The city layout and the length of a block (0.1 mile) are assumptions.
+
 python nyc_taxi_analysis.py 8
 python nyc_taxi_analysis.py 8 --save   (save the simulation as a GIF)
 
@@ -178,10 +181,6 @@ python nyc_taxi_analysis.py 8 --save   (save the simulation as a GIF)
 •	Passenger waiting time and fleet status monitoring.
 •	Historical demand patterns by hour.
 •	Interactive controls for simulation speed, taxi count, and time.
-
-
-
-
 ```
 python nyc_taxi_analysis.py 8
 ```
@@ -198,14 +197,6 @@ An interactive taxi operations simulation built using historical NYC Yellow Taxi
 
 The simulation visualizes taxi movements, passenger pickups, trip completion, revenue generation, waiting passengers, and hourly demand patterns.
 
-### Simulation Features
-
-- Animated taxi movements across a simulated city grid.
-- Taxi states: cruising, heading to pickup, and carrying passengers.
-- Dynamic trip completion and revenue tracking.
-- Passenger waiting time and fleet status monitoring.
-- Historical demand patterns by hour.
-- Interactive controls for simulation speed, taxi count, and time.
 
 ### Morning Simulation
 
@@ -221,6 +212,14 @@ The simulation visualizes taxi movements, passenger pickups, trip completion, re
 
 *Note: This is a simulation based on historical trip patterns, not live taxi tracking.*
 
+## Deliverables
+
+•	Code: nyc_taxi_analysis.py
+•	Ten charts: output/chart/
+•	Cleaning log: output/cleaning_log.csv
+•	One-page summary of key findings and limitations: output/summary_report.pdf
+•	Full report (Word): NYC_Taxi_Analysis_Report.docx
+
 ## Limitations
 
 - **Cash tips are not recorded**, so tip results describe credit-card trips only.
@@ -234,6 +233,8 @@ The simulation visualizes taxi movements, passenger pickups, trip completion, re
 ## Future improvements
 
 - Use a time-based train/test split (train on January-February, test on March).
+- Encode zones as categories (for example with target encoding) instead of ordered numbers.
+-Break down the zero or negative fare rows (R04) by payment type to confirm they are voids and disputes.
 - Add geography: distance between zone centres and map visualizations.
 - Add traffic and weather data.
 - Build a model that can quote a fare before the trip starts, using estimated rather than actual distance.
@@ -241,6 +242,4 @@ The simulation visualizes taxi movements, passenger pickups, trip completion, re
 - Replace the grid in the simulation with real taxi-zone geometry.
 
 ## Reproducibility
-
-All random choices use a fixed seed (42). Every cleaning rule, test and model result is saved in the `outputs` folder, and the run time of each stage is recorded in `outputs/runtime_log.csv`.
-
+All random choices use a fixed seed (42). Every cleaning rule, test and model result is saved in the output folder, and the run time of each stage is recorded in output/runtime_log.csv.
