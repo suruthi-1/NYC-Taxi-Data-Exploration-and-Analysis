@@ -162,12 +162,16 @@ The model is least accurate on long trips, where fares depend on factors such as
 📊 Visualizations
 Each visualization includes a descriptive title, labelled axes and an interpretation based on the actual taxi trip data.
 <table> <tr> <td><img src="output/chart/01_fare_distribution.png" width="100%"><br><sub>Fare Distribution</sub></td> <td><img src="output/chart/02_trip_distance_distribution.png" width="100%"><br><sub>Trip Distance Distribution</sub></td> </tr> <tr> <td><img src="output/chart/03_fare_vs_distance.png" width="100%"><br><sub>Fare vs Trip Distance</sub></td> <td><img src="output/chart/04_average_fare_by_hour.png" width="100%"><br><sub>Average Fare by Hour</sub></td> </tr> <tr> <td><img src="output/chart/05_demand_heatmap_hour_weekday.png" width="100%"><br><sub>Demand by Hour and Weekday</sub></td> <td><img src="output/chart/06_demand_by_borough.png" width="100%"><br><sub>Demand by Pickup Borough</sub></td> </tr> <tr> <td><img src="output/chart/07_tip_percentage_analysis.png" width="100%"><br><sub>Tip Percentage Analysis (Card Trips)</sub></td> <td><img src="output/chart/08_airport_vs_non_airport.png" width="100%"><br><sub>Airport vs Non-Airport Trips</sub></td> </tr> <tr> <td><img src="output/chart/09_trip_duration_distribution.png" width="100%"><br><sub>Trip Duration Distribution</sub></td> <td><img src="output/chart/10_payment_type_share.png" width="100%"><br><sub>Payment Type Share</sub></td> </tr> </table> 
-🚕 NYC Taxi Operations Simulation (stage 8)
-An interactive taxi operations simulation built with Matplotlib. Taxis cruise a simulated city grid, drive to waiting passengers and carry them to their destinations. A control panel shows live trips, revenue, average fare, passenger wait time, demand by hour and fleet status.
+
+                      🚕 NYC Taxi Operations Simulation (stage 8)
+An interactive taxi operations simulation built with Matplotlib. Taxis cruise a simulated city grid, drive to waiting passengers and carry them to their destinations. 
+A control panel shows live trips, revenue, average fare, passenger wait time, demand by hour and fleet status.
 It uses the real data from this project for demand by hour, taxi speed by hour and a fare formula fitted to real distance and fare (fare = $6.75 + $3.63 per mile). The city layout and the length of a block (0.1 mile) are assumptions.
 python nyc_taxi_analysis.py 8
 python nyc_taxi_analysis.py 8 --save   (save the simulation as a GIF)
-Simulation features
+
+## Simulation features
+
 •	Animated taxi movements across a simulated city grid.
 •	Taxi states: cruising, heading to pickup, and carrying passengers.
 •	Dynamic trip completion and revenue tracking.
@@ -177,11 +181,6 @@ Simulation features
 
 
 
-## Taxi simulation (stage 8)
-
-The project includes an animated operations simulation built with Matplotlib. Taxis cruise a city grid, drive to waiting passengers and carry them to their destinations. A control panel shows live trips, revenue, average fare, passenger wait time, demand by hour and fleet status.
-
-It uses the real data from this project for **demand by hour**, **taxi speed by hour** and a **fare formula fitted to real distance and fare**. It is a simulation of historical patterns, not live taxi tracking, and the city layout and the length of a block (0.1 mile) are assumptions.
 
 ```
 python nyc_taxi_analysis.py 8
