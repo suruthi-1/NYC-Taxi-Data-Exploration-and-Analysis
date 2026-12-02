@@ -139,35 +139,49 @@ Total		911,592 (8.14%)
 •	**Airport trips**: they are 8.1% of trips, with an average fare of $54.24 versus $15.02 for other trips (3.6 times higher). Their average distance is 12.9 miles versus 2.3 miles.
 •	**Payments and tips**: 71.2% of trips are paid by credit card and 10.2% by cash. The median card tip is 27.0% of the metered fare, and 5.8% of card trips have no tip.
 •	**Highest and lowest fares by hour**: the highest average fare is at 5 AM ($25.43, on trips averaging 5.7 miles) and the lowest at 2 AM ($16.60, on trips averaging 3.1 miles).
+
 ## Hypothesis tests
+
 Tip tests use credit-card trips only, because cash tips are not recorded. Each test uses a fixed random sample of 500,000 trips (seed 42) and a significance level of 0.0167 (Bonferroni correction for three tests).
-Hypothesis	Test	p-value	Effect size	Result
-H1: tip % differs by pickup hour	Kruskal-Wallis	< 0.001	epsilon-squared 0.014 (small)	The mean tip ranges from 22.7% (5 AM) to 27.8% (6 PM). Statistically significant but a small effect.
-H2: tip % differs between airport and other trips	Mann-Whitney U (Welch t-test as cross-check)	< 0.001	rank-biserial r = -0.29 (small)	Airport trips tip less (mean 22.0% versus 26.3%), a small effect.
-H3: mean fare differs between weekdays and weekends	Welch t-test (Mann-Whitney U as robustness check)	0.702	Cohen's d = -0.001 (negligible)	No difference in average fare ($18.20 versus $18.18).
+
+| Hypothesis | Test | p-value | Effect size | Result |
+|---|---|---|---|---|
+| H1: tip % differs by pickup hour | Kruskal-Wallis | < 0.001 | epsilon-squared 0.014 (small) | In the 500,000-trip sample the mean tip ranges from 22.7% (5 AM) to 27.8% (6 PM). Statistically significant but a small effect. |
+| H2: tip % differs between airport and other trips | Mann-Whitney U (Welch t-test as cross-check) | < 0.001 | rank-biserial r = -0.29 (small) | Airport trips tip less (mean 22.0% versus 26.3%), a small effect. |
+| H3: mean fare differs between weekdays and weekends | Welch t-test (Mann-Whitney U as robustness check) | 0.702 | Cohen's d = -0.001 (negligible) | No difference in average fare ($18.20 versus $18.18). |
+
 With millions of trips, even tiny differences give very small p-values, so the effect sizes are the more useful number. For H3 the rank-based check does detect a small difference in the overall shape of the fare distribution, even though the average fare is the same.
 
-## How to read the tip results:
-•	Tip percentage is highly skewed (a few very small fares give extreme percentages), which is why rank-based tests are used for H1 and H2. The median card tip (27.0%) is a more reliable summary than the mean.
-•	Airport caveat for H2: airport trips have flat or very high fares, and tolls are not part of the tip denominator, so the lower airport tip percentage may partly reflect fare structure and not passenger behaviour.
+**How to read the tip results:**
+
+- **Tip percentage is highly skewed** (a few very small fares give extreme percentages), which is why rank-based tests are used for H1 and H2. The median card tip (27.0%) is a more reliable summary than the mean.
+- **Airport caveat for H2:** airport trips have flat or very high fares, and tolls are not part of the tip denominator, so the lower airport tip percentage may partly reflect fare structure and not passenger behaviour.
 
 ## Machine learning: fare prediction
-•	**Target**: fare_amount (the metered fare). Tips and tolls are excluded from the target.
-•	**Inputs**: trip distance, trip duration, pickup hour, pickup and drop-off zone, pickup and drop-off borough.
-•	**No data leakage**: tips, tolls, surcharges and the total amount are not used as inputs.
-•	**Data**: a random sample of 1,000,000 trips (the sample mean and standard deviation of fare match the full data), split 80% training and 20% test. Five-fold cross-validation is run on the training part.
-Model	CV RMSE	Test RMSE	Test MAE	Test R-squared
-Naive baseline: always the mean fare	$14.93	$14.95	$10.13	0.000
-Naive baseline: median $/mile x distance	-	$15.41	$7.50	-0.063
-Linear regression	$4.39	$4.40	$1.94	0.913
-Gradient boosting (HistGradientBoosting)	$3.52	$3.50	$1.33	0.945
-The best model has a test RMSE of $3.50 versus $14.95 for the naive mean baseline, which is 76.6% lower error. The "dollars per mile" rule of thumb is 3.1% worse than the plain average in RMSE (although its average error, MAE, is lower), because it ignores the fixed starting charge and over-predicts long trips with flat or capped fares.
+
+- **Target:** `fare_amount` (the metered fare). Tips and tolls are excluded from the target.
+- **Inputs:** trip distance, trip duration, pickup hour, pickup and drop-off zone, pickup and drop-off borough.
+- **No data leakage:** tips, tolls, surcharges and the total amount are not used as inputs.
+- **Data:** a random sample of 1,000,000 trips (the sample mean and standard deviation of fare match the full data), split 80% training and 20% test. Five-fold cross-validation is run on the training part.
+
+| Model | CV RMSE | Test RMSE | Test MAE | Test R-squared |
+|---|---|---|---|---|
+| Naive baseline: always the mean fare | $14.93 | $14.95 | $10.13 | 0.000 |
+| Naive baseline: median $/mile x distance | - | $15.41 | $7.50 | -0.063 |
+| Linear regression | $4.39 | $4.40 | $1.94 | 0.913 |
+| **Gradient boosting (HistGradientBoosting)** | **$3.52** | **$3.50** | **$1.33** | **0.945** |
+
+The best model has a test RMSE of **$3.50 versus $14.95** for the naive mean baseline, which is **76.6% lower error**. The "dollars per mile" rule of thumb is 3.1% worse than the plain average in RMSE (although its average error, MAE, is lower), because it ignores the fixed starting charge and over-predicts long trips with flat or capped fares.
+
 Test RMSE of the best model by trip distance:
-Trip distance	RMSE
-0-2 miles	$3.01
-2-5 miles	$2.87
-5-10 miles	$5.10
-10+ miles	$6.13
+
+| Trip distance | RMSE |
+|---|---|
+| 0-2 miles | $3.01 |
+| 2-5 miles | $2.87 |
+| 5-10 miles | $5.10 |
+| 10+ miles | $6.13 |
+
 The model is least accurate on long trips, where fares depend on factors such as route, tolls and flat-rate airport fares (for example the $70 JFK fare visible in the fare-vs-distance chart).
 
 ## 📊 Visualizations
