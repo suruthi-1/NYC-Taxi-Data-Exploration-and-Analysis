@@ -254,11 +254,11 @@ then delete the comment markers around the next line:
 
 ## Deliverables
 
-•	Code: nyc_taxi_analysis.py
-•	Ten charts: output/chart/
-•	Cleaning log: output/cleaning_log.csv
-•	One-page summary of key findings and limitations: output/summary_report.pdf
-•	Full report (Word): NYC_Taxi_Analysis_Report.docx
+-**Code**: nyc_taxi_analysis.py
+-**Ten charts**: output/chart/
+-**Cleaning log**: output/cleaning_log.csv
+-**One-page summary of key findings and limitations**: output/summary_report.pdf
+-**Full report (Word)**: NYC_Taxi_Analysis_Report.docx
 
 ## Limitations
 
@@ -274,7 +274,7 @@ then delete the comment markers around the next line:
 
 - Use a time-based train/test split (train on January-February, test on March).
 - Encode zones as categories (for example with target encoding) instead of ordered numbers.
--Break down the zero or negative fare rows (R04) by payment type to confirm they are voids and disputes.
+- Break down the zero or negative fare rows (R04) by payment type to confirm they are voids and disputes.
 - Add geography: distance between zone centres and map visualizations.
 - Add traffic and weather data.
 - Build a model that can quote a fare before the trip starts, using estimated rather than actual distance.
