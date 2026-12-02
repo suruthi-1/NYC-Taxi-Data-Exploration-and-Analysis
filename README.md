@@ -91,55 +91,71 @@ curl -L -o dataset\taxi_zone_lookup.csv https://d37ci6vzurychx.cloudfront.net/mi
 If a link fails, download the same files from the TLC page above and place them in dataset.
 
 ## How to run
+
 The whole project is one file with eight stages. Run it from the project folder:
+
+```
 python nyc_taxi_analysis.py
+```
+
 This runs stages 1-7 and then opens the taxi simulation window. To run only some stages:
+
+```
 python nyc_taxi_analysis.py 4 5 6      (charts, tests, model)
 python nyc_taxi_analysis.py 8          (simulation only)
 python nyc_taxi_analysis.py 8 --save   (save the simulation as a GIF)
-Stage	What it does	Run time on the author's laptop
-1	Loads and combines the three monthly Parquet files with compact data types	28.4 s
-2	Applies 12 documented cleaning rules and writes output/cleaning_log.csv	25.1 s
-3	Creates features and joins the taxi zone lookup	11.6 s
-4	Creates 10 charts with interpretations	8.4 s
-5	Runs 3 hypothesis tests with effect sizes	1.7 s
-6	Trains a baseline fare model with cross-validation (RMSE)	33.8 s
-7	Builds the one-page PDF report	0.3 s
-8	Animated taxi simulation based on the real data	interactive
-Run times are measured and saved in output/runtime_log.csv. Stages 1-7 took about 109 seconds in total, so the 10-minute target was met.
-## Data cleaning
-Twelve rules are applied in order, and 10 of them removed rows (R01 and R03 found nothing to remove). A row is removed by the first rule that catches it, so no row is counted twice. Removed rows are not silently deleted: they are saved, with the rule name, in a separate file. The full log is in output/cleaning_log.csv.
-Rule	Type	Rows removed
-R01 Missing required fields	Invalid	0
-R02 Invalid timestamps (missing, or pickup outside Jan-Mar 2025)	Invalid	25
-R03 Duplicate records	Invalid	0
-R04 Zero or negative fare	Invalid	539,990
-R05 Zero or negative distance	Invalid	244,684
-R06 Invalid duration (not positive, or over 24 hours)	Invalid	27,391
-R07 Zero passengers	Invalid	66,032
-R08 Unrealistic speed (over 80 mph)	Invalid	2,531
-R09 Invalid tip (negative, or a tip on a cash trip)	Invalid	61
-R10 Extreme fare (above the 99.9th percentile)	Outlier	10,308
-R11 Extreme distance (above the 99.9th percentile)	Outlier	10,278
-R12 Extreme duration (above the 99.9th percentile)	Outlier	10,292
-Total		911,592 (8.14%)
+```
 
-## Notes:
-•	R04 is the largest removal (539,990 rows, 4.82% of the data). Together, R04 and R05 remove 7.0% of the original data. The rule treats a zero or negative fare as a void, refund or error.
-•	2,263,749 rows (20.2%) have no passenger count in the raw data (1,766,359 remain after cleaning). These are kept, because a missing count is not the same as a count of zero and passenger count is not used in the analysis.
-•	The "outlier" rules remove extreme but possibly real trips and are labelled separately from the "invalid" rules.
-•	Unusual trips that are kept are listed in the log as "flagged only": 37,994 very slow trips (under 1 mph) and 10,056 card trips where the tip is larger than the fare.
+| Stage | What it does | Run time on the author's laptop |
+|---|---|---|
+| 1 | Loads and combines the three monthly Parquet files with compact data types | 28.4 s |
+| 2 | Applies 12 documented cleaning rules and writes `output/cleaning_log.csv` | 25.1 s |
+| 3 | Creates features and joins the taxi zone lookup | 11.6 s |
+| 4 | Creates 10 charts with interpretations | 8.4 s |
+| 5 | Runs 3 hypothesis tests with effect sizes | 1.7 s |
+| 6 | Trains a baseline fare model with cross-validation (RMSE) | 33.8 s |
+| 7 | Builds the one-page PDF report | 0.3 s |
+| 8 | Animated taxi simulation based on the real data | interactive |
+
+Run times are measured and saved in `output/runtime_log.csv`. Stages 1-7 took about 109 seconds in total, so the 10-minute target was met.
+
+## Data cleaning
+
+Twelve rules are applied in order, and 10 of them removed rows (R01 and R03 found nothing to remove). A row is removed by the **first** rule that catches it, so no row is counted twice. Removed rows are not silently deleted: they are saved, with the rule name, in a separate file. The full log is in `output/cleaning_log.csv`.
+
+| Rule | Type | Rows removed |
+|---|---|---|
+| R01 Missing required fields | Invalid | 0 |
+| R02 Invalid timestamps (missing, or pickup outside Jan-Mar 2025) | Invalid | 25 |
+| R03 Duplicate records | Invalid | 0 |
+| R04 Zero or negative fare | Invalid | 539,990 |
+| R05 Zero or negative distance | Invalid | 244,684 |
+| R06 Invalid duration (not positive, or over 24 hours) | Invalid | 27,391 |
+| R07 Zero passengers | Invalid | 66,032 |
+| R08 Unrealistic speed (over 80 mph) | Invalid | 2,531 |
+| R09 Invalid tip (negative, or a tip on a cash trip) | Invalid | 61 |
+| R10 Extreme fare (above the 99.9th percentile) | Outlier | 10,308 |
+| R11 Extreme distance (above the 99.9th percentile) | Outlier | 10,278 |
+| R12 Extreme duration (above the 99.9th percentile) | Outlier | 10,292 |
+| **Total** | | **911,592 (8.14%)** |
+
+**Notes:**
+
+- **R04 is the largest removal** (539,990 rows, 4.82% of the data). Together, R04 and R05 remove 7.0% of the original data. The rule treats a zero or negative fare as a void, refund or error.
+- 2,263,749 rows (20.2%) have no passenger count in the raw data (1,766,359 remain after cleaning). These are kept, because a missing count is not the same as a count of zero and passenger count is not used in the analysis.
+- The "outlier" rules remove extreme but possibly real trips and are labelled separately from the "invalid" rules.
+- Unusual trips that are kept are listed in the log as "flagged only": 37,994 very slow trips (under 1 mph) and 10,056 card trips where the tip is larger than the fare.
 
 ## Key findings
-•	**Fares**: the median fare is $13.50 and the mean $18.19, so a small number of long trips pull the average up. 99% of fares are $70.00 or less.
-•	**Distance drives fare**: fare and distance are very strongly related (correlation 0.94), at about $3.63 per extra mile.
-•	**Trips are short**: the median trip is 1.76 miles and 12.1 minutes, and 72.5% of trips are 3 miles or less.
-•	**Demand by time**: demand peaks on Thursday at 6 PM (121,063 trips) and is lowest around 4 AM. Saturday has the most trips overall.
-•	**Demand by place**: Manhattan accounts for 88.4% of pickups, followed by Queens (8.3%).
-•	**Airport trips**: they are 8.1% of trips, with an average fare of $54.24 versus $15.02 for other trips (3.6 times higher). Their average distance is 12.9 miles versus 2.3 miles.
-•	**Payments and tips**: 71.2% of trips are paid by credit card and 10.2% by cash. The median card tip is 27.0% of the metered fare, and 5.8% of card trips have no tip.
-•	**Highest and lowest fares by hour**: the highest average fare is at 5 AM ($25.43, on trips averaging 5.7 miles) and the lowest at 2 AM ($16.60, on trips averaging 3.1 miles).
 
+- **Fares:** the median fare is $13.50 and the mean $18.19, so a small number of long trips pull the average up. 99% of fares are $70.00 or less.
+- **Distance drives fare:** fare and distance are very strongly related (correlation 0.94), at about $3.63 per extra mile.
+- **Trips are short:** the median trip is 1.76 miles and 12.1 minutes, and 72.5% of trips are 3 miles or less.
+- **Demand by time:** demand peaks on Thursday at 6 PM (121,063 trips) and is lowest around 4 AM. Saturday has the most trips overall.
+- **Demand by place:** Manhattan accounts for 88.4% of pickups, followed by Queens (8.3%).
+- **Airport trips:** they are 8.1% of trips, with an average fare of $54.24 versus $15.02 for other trips (3.6 times higher). Their average distance is 12.9 miles versus 2.3 miles.
+- **Payments and tips:** 71.2% of trips are paid by credit card and 10.2% by cash. The median card tip is 27.0% of the metered fare, and 5.8% of card trips have no tip.
+- **Highest and lowest fares by hour:** the highest average fare is at 5 AM ($25.43, on trips averaging 5.7 miles) and the lowest at 2 AM ($16.60, on trips averaging 3.1 miles).
 ## Hypothesis tests
 
 Tip tests use credit-card trips only, because cash tips are not recorded. Each test uses a fixed random sample of 500,000 trips (seed 42) and a significance level of 0.0167 (Bonferroni correction for three tests).
