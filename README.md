@@ -21,7 +21,7 @@ An end-to-end data analytics project on **11.2 million NYC Yellow Taxi trips (Ja
 | Charts | **10** |
 | Hypothesis tests | **3**, each with an effect size |
 | Fare model (test RMSE) | **$3.50**, versus **$14.95** for a naive average-fare guess (76.6% lower error, R-squared 0.945) |
-| Full pipeline run time | **1.8 minutes** (105 seconds, stages 1-7) |
+| Full pipeline run time | **1.8 minutes** (109 seconds, stages 1-7) |
 
 ## Project description
 
