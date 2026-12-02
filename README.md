@@ -215,13 +215,10 @@ Each visualization includes a descriptive title, labelled axes and an interpreta
 
 ## 🚕 NYC Taxi Operations Simulation (stage 8)
 
--The simulation visualizes taxi movements, passenger pickups, trip completion, revenue generation, waiting passengers, and hourly demand patterns.
-
--An interactive taxi operations simulation built with Matplotlib. Taxis cruise a simulated city grid, drive to waiting passengers and carry them to their destinations. 
-
--A control panel shows live trips, revenue, average fare, passenger wait time, demand by hour and fleet status.
-
--It uses the real data from this project for demand by hour, taxi speed by hour and a fare formula fitted to real distance and fare (fare = $6.75 + $3.63 per mile). The city layout and the length of a block (0.1 mile) are assumptions.
+- The simulation visualizes taxi movements, passenger pickups, trip completion, revenue generation, waiting passengers, and hourly demand patterns.
+- An interactive taxi operations simulation built with Matplotlib. Taxis cruise a simulated city grid, drive to waiting passengers and carry them to their destinations. 
+- A control panel shows live trips, revenue, average fare, passenger wait time, demand by hour and fleet status.
+- It uses the real data from this project for demand by hour, taxi speed by hour and a fare formula fitted to real distance and fare (fare = $6.75 + $3.63 per mile). The city layout and the length of a block (0.1 mile) are assumptions.
 
 python nyc_taxi_analysis.py 8
 python nyc_taxi_analysis.py 8 --save   (save the simulation as a GIF)
@@ -231,12 +228,12 @@ then delete the comment markers around the next line:
 -->
 ## Simulation features
 
-•	Animated taxi movements across a simulated city grid.
-•	Taxi states: cruising, heading to pickup, and carrying passengers.
-•	Dynamic trip completion and revenue tracking.
-•	Passenger waiting time and fleet status monitoring.
-•	Historical demand patterns by hour.
-•	Interactive controls for simulation speed, taxi count, and time.
+- •	Animated taxi movements across a simulated city grid.
+- •	Taxi states: cruising, heading to pickup, and carrying passengers.
+- •	Dynamic trip completion and revenue tracking.
+- •	Passenger waiting time and fleet status monitoring.
+- •	Historical demand patterns by hour.
+- •	Interactive controls for simulation speed, taxi count, and time.
 
 ### Morning Simulation
 
