@@ -228,12 +228,12 @@ then delete the comment markers around the next line:
 -->
 ## Simulation features
 
-- •	Animated taxi movements across a simulated city grid.
-- •	Taxi states: cruising, heading to pickup, and carrying passengers.
-- •	Dynamic trip completion and revenue tracking.
-- •	Passenger waiting time and fleet status monitoring.
-- •	Historical demand patterns by hour.
-- •	Interactive controls for simulation speed, taxi count, and time.
+- 	Animated taxi movements across a simulated city grid.
+- 	Taxi states: *cruising, heading to pickup, and carrying passengers*.
+- 	Dynamic trip completion and revenue tracking.
+- 	Passenger waiting time and fleet status monitoring.
+- 	Historical demand patterns by hour.
+- 	Interactive controls for simulation speed, taxi count, and time.
 
 ### Morning Simulation
 
