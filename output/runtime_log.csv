@@ -1,0 +1,8 @@
+script,seconds
+01_load_data,28.4
+02_data_cleaning,25.1
+03_feature_engineering,11.6
+04_eda,8.4
+05_hypothesis_testing,1.7
+06_fare_prediction,33.8
+07_final_report,0.3
