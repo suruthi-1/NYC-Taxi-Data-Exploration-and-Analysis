@@ -80,15 +80,24 @@ The data files are large and are **not stored in this repository** (see `.gitign
 The program also creates large intermediate files in output/ (cleaned and processed Parquet files, a saved model). They are excluded from the repository and are re-created when you run it.
 
 ## Installation
-1.	Install Python 3.13 from https://www.python.org/downloads/windows/ and tick Add python.exe to PATH.
-2.	Open Command Prompt in the project folder and install the libraries:
-python -m pip install -r requirements.txt
-3.	Download the data into the dataset folder:
-curl -L -o dataset\yellow_tripdata_2025-01.parquet https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet
-curl -L -o dataset\yellow_tripdata_2025-02.parquet https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-02.parquet
-curl -L -o dataset\yellow_tripdata_2025-03.parquet https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-03.parquet
-curl -L -o dataset\taxi_zone_lookup.csv https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
-If a link fails, download the same files from the TLC page above and place them in dataset.
+
+1. Install Python 3.13 from https://www.python.org/downloads/windows/ and tick **Add python.exe to PATH**.
+2. Open Command Prompt in the project folder and install the libraries:
+
+   ```
+   python -m pip install -r requirements.txt
+   ```
+
+3. Download the data into the `dataset` folder:
+
+   ```
+   curl -L -o dataset\yellow_tripdata_2025-01.parquet https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet
+   curl -L -o dataset\yellow_tripdata_2025-02.parquet https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-02.parquet
+   curl -L -o dataset\yellow_tripdata_2025-03.parquet https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-03.parquet
+   curl -L -o dataset\taxi_zone_lookup.csv https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
+   ```
+
+If a link fails, download the same files from the TLC page above and place them in `dataset`.
 
 ## How to run
 
