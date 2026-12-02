@@ -279,4 +279,4 @@ then delete the comment markers around the next line:
 - Replace the grid in the simulation with real taxi-zone geometry.
 
 ## Reproducibility
-All random choices use a fixed seed (42). Every cleaning rule, test and model result is saved in the output folder, and the run time of each stage is recorded in output/runtime_log.csv.
+All random choices use a fixed seed. Every cleaning rule, test and model result is saved in the output folder, and the run time of each stage is recorded in output/runtime_log.csv.
