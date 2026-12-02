@@ -74,7 +74,8 @@ NYC_Taxi_Data_Exploration/
     README.md
     requirements.txt
 The program also creates large intermediate files in output/ (cleaned and processed Parquet files, a saved model). They are excluded from the repository and are re-created when you run it.
-Installation
+
+## Installation
 1.	Install Python 3.13 from https://www.python.org/downloads/windows/ and tick Add python.exe to PATH.
 2.	Open Command Prompt in the project folder and install the libraries:
 python -m pip install -r requirements.txt
@@ -84,7 +85,8 @@ curl -L -o dataset\yellow_tripdata_2025-02.parquet https://d37ci6vzurychx.cloudf
 curl -L -o dataset\yellow_tripdata_2025-03.parquet https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-03.parquet
 curl -L -o dataset\taxi_zone_lookup.csv https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
 If a link fails, download the same files from the TLC page above and place them in dataset.
-How to run
+
+## How to run
 The whole project is one file with eight stages. Run it from the project folder:
 python nyc_taxi_analysis.py
 This runs stages 1-7 and then opens the taxi simulation window. To run only some stages:
@@ -101,7 +103,7 @@ Stage	What it does	Run time on the author's laptop
 7	Builds the one-page PDF report	0.3 s
 8	Animated taxi simulation based on the real data	interactive
 Run times are measured and saved in output/runtime_log.csv. Stages 1-7 took about 109 seconds in total, so the 10-minute target was met.
-Data cleaning
+## Data cleaning
 Twelve rules are applied in order, and 10 of them removed rows (R01 and R03 found nothing to remove). A row is removed by the first rule that catches it, so no row is counted twice. Removed rows are not silently deleted: they are saved, with the rule name, in a separate file. The full log is in output/cleaning_log.csv.
 Rule	Type	Rows removed
 R01 Missing required fields	Invalid	0
@@ -117,35 +119,39 @@ R10 Extreme fare (above the 99.9th percentile)	Outlier	10,308
 R11 Extreme distance (above the 99.9th percentile)	Outlier	10,278
 R12 Extreme duration (above the 99.9th percentile)	Outlier	10,292
 Total		911,592 (8.14%)
-Notes:
+
+## Notes:
 •	R04 is the largest removal (539,990 rows, 4.82% of the data). Together, R04 and R05 remove 7.0% of the original data. The rule treats a zero or negative fare as a void, refund or error.
 •	2,263,749 rows (20.2%) have no passenger count in the raw data (1,766,359 remain after cleaning). These are kept, because a missing count is not the same as a count of zero and passenger count is not used in the analysis.
 •	The "outlier" rules remove extreme but possibly real trips and are labelled separately from the "invalid" rules.
 •	Unusual trips that are kept are listed in the log as "flagged only": 37,994 very slow trips (under 1 mph) and 10,056 card trips where the tip is larger than the fare.
-Key findings
-•	Fares: the median fare is $13.50 and the mean $18.19, so a small number of long trips pull the average up. 99% of fares are $70.00 or less.
-•	Distance drives fare: fare and distance are very strongly related (correlation 0.94), at about $3.63 per extra mile.
-•	Trips are short: the median trip is 1.76 miles and 12.1 minutes, and 72.5% of trips are 3 miles or less.
-•	Demand by time: demand peaks on Thursday at 6 PM (121,063 trips) and is lowest around 4 AM. Saturday has the most trips overall.
-•	Demand by place: Manhattan accounts for 88.4% of pickups, followed by Queens (8.3%).
-•	Airport trips: they are 8.1% of trips, with an average fare of $54.24 versus $15.02 for other trips (3.6 times higher). Their average distance is 12.9 miles versus 2.3 miles.
-•	Payments and tips: 71.2% of trips are paid by credit card and 10.2% by cash. The median card tip is 27.0% of the metered fare, and 5.8% of card trips have no tip.
-•	Highest and lowest fares by hour: the highest average fare is at 5 AM ($25.43, on trips averaging 5.7 miles) and the lowest at 2 AM ($16.60, on trips averaging 3.1 miles).
-Hypothesis tests
+
+## Key findings
+•	**Fares**: the median fare is $13.50 and the mean $18.19, so a small number of long trips pull the average up. 99% of fares are $70.00 or less.
+•	**Distance drives fare**: fare and distance are very strongly related (correlation 0.94), at about $3.63 per extra mile.
+•	**Trips are short**: the median trip is 1.76 miles and 12.1 minutes, and 72.5% of trips are 3 miles or less.
+•	**Demand by time**: demand peaks on Thursday at 6 PM (121,063 trips) and is lowest around 4 AM. Saturday has the most trips overall.
+•	**Demand by place**: Manhattan accounts for 88.4% of pickups, followed by Queens (8.3%).
+•	**Airport trips**: they are 8.1% of trips, with an average fare of $54.24 versus $15.02 for other trips (3.6 times higher). Their average distance is 12.9 miles versus 2.3 miles.
+•	**Payments and tips**: 71.2% of trips are paid by credit card and 10.2% by cash. The median card tip is 27.0% of the metered fare, and 5.8% of card trips have no tip.
+•	**Highest and lowest fares by hour**: the highest average fare is at 5 AM ($25.43, on trips averaging 5.7 miles) and the lowest at 2 AM ($16.60, on trips averaging 3.1 miles).
+## Hypothesis tests
 Tip tests use credit-card trips only, because cash tips are not recorded. Each test uses a fixed random sample of 500,000 trips (seed 42) and a significance level of 0.0167 (Bonferroni correction for three tests).
 Hypothesis	Test	p-value	Effect size	Result
 H1: tip % differs by pickup hour	Kruskal-Wallis	< 0.001	epsilon-squared 0.014 (small)	The mean tip ranges from 22.7% (5 AM) to 27.8% (6 PM). Statistically significant but a small effect.
 H2: tip % differs between airport and other trips	Mann-Whitney U (Welch t-test as cross-check)	< 0.001	rank-biserial r = -0.29 (small)	Airport trips tip less (mean 22.0% versus 26.3%), a small effect.
 H3: mean fare differs between weekdays and weekends	Welch t-test (Mann-Whitney U as robustness check)	0.702	Cohen's d = -0.001 (negligible)	No difference in average fare ($18.20 versus $18.18).
 With millions of trips, even tiny differences give very small p-values, so the effect sizes are the more useful number. For H3 the rank-based check does detect a small difference in the overall shape of the fare distribution, even though the average fare is the same.
-How to read the tip results:
+
+## How to read the tip results:
 •	Tip percentage is highly skewed (a few very small fares give extreme percentages), which is why rank-based tests are used for H1 and H2. The median card tip (27.0%) is a more reliable summary than the mean.
 •	Airport caveat for H2: airport trips have flat or very high fares, and tolls are not part of the tip denominator, so the lower airport tip percentage may partly reflect fare structure and not passenger behaviour.
-Machine learning: fare prediction
-•	Target: fare_amount (the metered fare). Tips and tolls are excluded from the target.
-•	Inputs: trip distance, trip duration, pickup hour, pickup and drop-off zone, pickup and drop-off borough.
-•	No data leakage: tips, tolls, surcharges and the total amount are not used as inputs.
-•	Data: a random sample of 1,000,000 trips (the sample mean and standard deviation of fare match the full data), split 80% training and 20% test. Five-fold cross-validation is run on the training part.
+
+## Machine learning: fare prediction
+•	**Target**: fare_amount (the metered fare). Tips and tolls are excluded from the target.
+•	**Inputs**: trip distance, trip duration, pickup hour, pickup and drop-off zone, pickup and drop-off borough.
+•	**No data leakage**: tips, tolls, surcharges and the total amount are not used as inputs.
+•	**Data**: a random sample of 1,000,000 trips (the sample mean and standard deviation of fare match the full data), split 80% training and 20% test. Five-fold cross-validation is run on the training part.
 Model	CV RMSE	Test RMSE	Test MAE	Test R-squared
 Naive baseline: always the mean fare	$14.93	$14.95	$10.13	0.000
 Naive baseline: median $/mile x distance	-	$15.41	$7.50	-0.063
@@ -159,20 +165,27 @@ Trip distance	RMSE
 5-10 miles	$5.10
 10+ miles	$6.13
 The model is least accurate on long trips, where fares depend on factors such as route, tolls and flat-rate airport fares (for example the $70 JFK fare visible in the fare-vs-distance chart).
-📊 Visualizations
+
+## 📊 Visualizations
 Each visualization includes a descriptive title, labelled axes and an interpretation based on the actual taxi trip data.
 <table> <tr> <td><img src="output/chart/01_fare_distribution.png" width="100%"><br><sub>Fare Distribution</sub></td> <td><img src="output/chart/02_trip_distance_distribution.png" width="100%"><br><sub>Trip Distance Distribution</sub></td> </tr> <tr> <td><img src="output/chart/03_fare_vs_distance.png" width="100%"><br><sub>Fare vs Trip Distance</sub></td> <td><img src="output/chart/04_average_fare_by_hour.png" width="100%"><br><sub>Average Fare by Hour</sub></td> </tr> <tr> <td><img src="output/chart/05_demand_heatmap_hour_weekday.png" width="100%"><br><sub>Demand by Hour and Weekday</sub></td> <td><img src="output/chart/06_demand_by_borough.png" width="100%"><br><sub>Demand by Pickup Borough</sub></td> </tr> <tr> <td><img src="output/chart/07_tip_percentage_analysis.png" width="100%"><br><sub>Tip Percentage Analysis (Card Trips)</sub></td> <td><img src="output/chart/08_airport_vs_non_airport.png" width="100%"><br><sub>Airport vs Non-Airport Trips</sub></td> </tr> <tr> <td><img src="output/chart/09_trip_duration_distribution.png" width="100%"><br><sub>Trip Duration Distribution</sub></td> <td><img src="output/chart/10_payment_type_share.png" width="100%"><br><sub>Payment Type Share</sub></td> </tr> </table> 
 
-##                            🚕 NYC Taxi Operations Simulation (stage 8)
-An interactive taxi operations simulation built with Matplotlib. Taxis cruise a simulated city grid, drive to waiting passengers and carry them to their destinations. 
+## 🚕 NYC Taxi Operations Simulation (stage 8)
 
-A control panel shows live trips, revenue, average fare, passenger wait time, demand by hour and fleet status.
+-The simulation visualizes taxi movements, passenger pickups, trip completion, revenue generation, waiting passengers, and hourly demand patterns.
 
-It uses the real data from this project for demand by hour, taxi speed by hour and a fare formula fitted to real distance and fare (fare = $6.75 + $3.63 per mile). The city layout and the length of a block (0.1 mile) are assumptions.
+-An interactive taxi operations simulation built with Matplotlib. Taxis cruise a simulated city grid, drive to waiting passengers and carry them to their destinations. 
+
+-A control panel shows live trips, revenue, average fare, passenger wait time, demand by hour and fleet status.
+
+-It uses the real data from this project for demand by hour, taxi speed by hour and a fare formula fitted to real distance and fare (fare = $6.75 + $3.63 per mile). The city layout and the length of a block (0.1 mile) are assumptions.
 
 python nyc_taxi_analysis.py 8
 python nyc_taxi_analysis.py 8 --save   (save the simulation as a GIF)
-
+<!-- To show the simulation here: run "python nyc_taxi_analysis.py 8 --save", commit outputs/taxi_simulation.gif,
+then delete the comment markers around the next line:
+![Taxi simulation](outputs/taxi_simulation.gif)
+-->
 ## Simulation features
 
 •	Animated taxi movements across a simulated city grid.
@@ -181,22 +194,6 @@ python nyc_taxi_analysis.py 8 --save   (save the simulation as a GIF)
 •	Passenger waiting time and fleet status monitoring.
 •	Historical demand patterns by hour.
 •	Interactive controls for simulation speed, taxi count, and time.
-```
-python nyc_taxi_analysis.py 8
-```
-
-<!-- To show the simulation here: run "python nyc_taxi_analysis.py 8 --save", commit outputs/taxi_simulation.gif,
-then delete the comment markers around the next line:
-![Taxi simulation](outputs/taxi_simulation.gif)
--->
-
-
-## 🚕 NYC Taxi Operations Simulation
-
-An interactive taxi operations simulation built using historical NYC Yellow Taxi trip data from January to March 2025.
-
-The simulation visualizes taxi movements, passenger pickups, trip completion, revenue generation, waiting passengers, and hourly demand patterns.
-
 
 ### Morning Simulation
 
