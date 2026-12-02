@@ -256,9 +256,9 @@ then delete the comment markers around the next line:
 
 - **Code**: nyc_taxi_analysis.py
 - **Ten charts**: output/chart/
--**Cleaning log**: output/cleaning_log.csv
--**One-page summary of key findings and limitations**: output/summary_report.pdf
--**Full report (Word)**: NYC_Taxi_Analysis_Report.docx
+- **Cleaning log**: output/cleaning_log.csv
+- **One-page summary of key findings and limitations**: output/summary_report.pdf
+- **Full report (Word)**: NYC_Taxi_Analysis_Report.docx
 
 ## Limitations
 
