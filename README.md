@@ -56,7 +56,7 @@ NYC Taxi and Limousine Commission (TLC) Trip Record Data: https://www.nyc.gov/si
 
 The data files are large and are **not stored in this repository** (see `.gitignore`). Download them as shown in the installation steps.
 
-Project structure
+## Project structure
 NYC_Taxi_Data_Exploration/
     dataset/                       data files (downloaded, not in the repo)
     output/
