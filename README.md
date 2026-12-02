@@ -58,21 +58,22 @@ The data files are large and are **not stored in this repository** (see `.gitign
 
 ## Project structure
 NYC_Taxi_Data_Exploration/
-    dataset/                       data files (downloaded, not in the repo)
-    output/
-        chart/                     10 PNG charts
-        Simulation/                simulation screenshots (Morning.png, Evening.png)
-        cleaning_log.csv           rows removed by each cleaning rule
-        missing_value_profile.csv  missing values per column
-        hypothesis_test_results.csv
-        model_results.csv
-        runtime_log.csv            run time of each stage
-        summary_report.pdf         one-page summary report
-    taxi_simulation.gif            animated simulation
-    NYC_Taxi_Analysis_Report.docx  full report
-    nyc_taxi_analysis.py           the whole project in one file (8 stages)
-    README.md
-    requirements.txt
+    -dataset/                       data files (downloaded, not in the repo)
+    -output/
+        -chart/                     10 PNG charts
+        -Simulation/                simulation screenshots (Morning.png, Evening.png)
+        -cleaning_log.csv           rows removed by each cleaning rule
+        -missing_value_profile.csv  missing values per column
+        -hypothesis_test_results.csv
+        -model_results.csv
+        -runtime_log.csv            run time of each stage
+        -summary_report.pdf         one-page summary report
+    -taxi_simulation.gif            animated simulation
+    -NYC_Taxi_Analysis_Report.docx  full report
+    -nyc_taxi_analysis.py           the whole project in one file (8 stages)
+    -README.md
+    -requirements.txt
+
 The program also creates large intermediate files in output/ (cleaned and processed Parquet files, a saved model). They are excluded from the repository and are re-created when you run it.
 
 ## Installation
