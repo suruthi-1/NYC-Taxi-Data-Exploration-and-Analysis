@@ -1,5 +1,0 @@
-model,cv_rmse_mean,cv_rmse_std,test_rmse,test_mae,test_r2,improvement_vs_mean_baseline_pct
-Naive baseline (mean fare),14.9329,0.0424,14.9468,10.1271,-0.0,0.0
-Naive baseline (median $/mile x distance),,,15.4096,7.4955,-0.0629,-3.1
-Linear regression,4.3869,0.0755,4.4036,1.9383,0.9132,70.54
-Gradient boosting (HistGB),3.5187,0.0724,3.5034,1.3318,0.9451,76.56
